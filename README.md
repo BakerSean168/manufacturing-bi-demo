@@ -24,7 +24,7 @@ All records are synthetic; no real company or production data is used.
    docker compose exec -T postgres psql -U bi_demo -d manufacturing < sql/02-analysis.sql
    ~~~
 
-4. To try the optional PostgreSQL source in Power BI, open Transform data > Production > Advanced Editor, use the expression in power-query/postgresql.m, and authenticate with the local demo credentials defined in compose.yaml. The database is bound to localhost only. The installed Power BI Npgsql provider (4.0.17) was independently tested on Windows against PostgreSQL 18.6: database authentication and SQL query results matched the expected totals. Power Query recognized the PostgreSQL source but requires explicit approval of the native SQL query (Edit Permissions). Approve only the supplied read-only SELECT; do not disable native query security globally. End-to-end report refresh from PostgreSQL is still pending that approval. See [PostgreSQL validation](docs/postgresql-validation.md).
+4. To try the optional PostgreSQL source in Power BI, open Transform data > Production > Advanced Editor, use the expression in power-query/postgresql.m, and authenticate with the local demo credentials defined in compose.yaml. The database is bound to localhost only. Verified end-to-end: the installed Power BI Npgsql provider (4.0.17) authenticated to PostgreSQL 18.6; Power Query previewed all 540 records, a fresh PostgreSQL-source PBIP report refreshed successfully, and its DAX KPIs and Line C slicer matched the SQL results. First-time use requires explicit approval of the native SQL query (Edit Permissions). Approve only the supplied read-only SELECT; do not disable native query security globally. See [PostgreSQL validation](docs/postgresql-validation.md).
 5. To regenerate source files and synthetic data, run python3 build_demo.py in a fresh copy of the repository; the generator overwrites generated report/model files.
 
 ## Verified results
@@ -39,7 +39,7 @@ Total cost: CNY 2,692,141.45. ETL: 543 input records, 540 valid records, 3 rejec
 
 The SQL analysis identifies an intentionally simulated increase in Line C's defect rate in the weeks starting September 14 and September 21, 2026 (5.67% and 5.23%). Yield and defect rates are weighted by output quantity.
 
-Verified on Power BI Desktop 2.160.1151.0 and PostgreSQL 18. The Power BI report loaded, refreshed, and responded to interactive filtering; the filter was then cleared. See data/sql-analysis.txt for the executed SQL results.
+Verified on Power BI Desktop 2.160.1151.0 and PostgreSQL 18. Both the embedded-data report and the PostgreSQL-source validation report loaded, refreshed, and responded to interactive filtering; the filters were then cleared. See data/sql-analysis.txt for the executed SQL results.
 
 ## Project layout
 
