@@ -24,7 +24,7 @@ All records are synthetic; no real company or production data is used.
    docker compose exec -T postgres psql -U bi_demo -d manufacturing < sql/02-analysis.sql
    ~~~
 
-4. To try the optional PostgreSQL source in Power BI, open Transform data > Production > Advanced Editor, use the expression in power-query/postgresql.m, and authenticate with the local demo credentials defined in compose.yaml. The database is bound to localhost only. The embedded-data report and database were verified independently; this optional connector path has not yet been tested end-to-end.
+4. To try the optional PostgreSQL source in Power BI, open Transform data > Production > Advanced Editor, use the expression in power-query/postgresql.m, and authenticate with the local demo credentials defined in compose.yaml. The database is bound to localhost only. The installed Power BI Npgsql provider (4.0.17) was independently tested on Windows against PostgreSQL 18.6: database authentication and SQL query results matched the expected totals. Power Query recognized the PostgreSQL source but requires explicit approval of the native SQL query (Edit Permissions). Approve only the supplied read-only SELECT; do not disable native query security globally. End-to-end report refresh from PostgreSQL is still pending that approval. See [PostgreSQL validation](docs/postgresql-validation.md).
 5. To regenerate source files and synthetic data, run python3 build_demo.py in a fresh copy of the repository; the generator overwrites generated report/model files.
 
 ## Verified results
