@@ -1,0 +1,64 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "d2348ff75a3e7b71b29b",
+  "position": {
+    "x": 437,
+    "y": 58,
+    "z": 2,
+    "height": 85,
+    "width": 406,
+    "tabOrder": 2
+  },
+  "visual": {
+    "visualType": "slicer",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Production"
+                    }
+                  },
+                  "Property": "production_line"
+                }
+              },
+              "queryRef": "Production.production_line",
+              "nativeQueryRef": "production_line",
+              "active": true
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "general": [
+        {
+          "properties": {}
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "5a7d9cb46335dcc47d40",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Production"
+              }
+            },
+            "Property": "production_line"
+          }
+        },
+        "type": "Categorical"
+      }
+    ]
+  }
+}

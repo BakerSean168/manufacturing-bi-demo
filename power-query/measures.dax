@@ -1,0 +1,11 @@
+Total Output = SUM(Production[produced_qty])
+
+Defective Units = SUM(Production[defect_qty])
+
+Yield Rate = DIVIDE([Total Output] - [Defective Units], [Total Output])
+
+Defect Rate = DIVIDE([Defective Units], [Total Output])
+
+Total Cost = SUM(Production[cost_cny])
+
+Cost per Unit = DIVIDE([Total Cost], [Total Output])

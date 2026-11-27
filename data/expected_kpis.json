@@ -1,0 +1,10 @@
+{
+  "raw_rows": 543,
+  "clean_rows": 540,
+  "rejected_rows": 3,
+  "total_output": 507571,
+  "defects": 12594,
+  "yield_rate": 0.975187707729559,
+  "total_cost_cny": 2692141.45,
+  "cost_per_unit": 5.30397018348172
+}

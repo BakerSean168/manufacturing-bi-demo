@@ -1,0 +1,41 @@
+[
+  {
+    "row": [
+      "B0000",
+      "2026-08-01",
+      "Line A",
+      "Polymer A",
+      "Day",
+      "698",
+      "10",
+      "3158.60"
+    ],
+    "reason": "duplicate batch_id"
+  },
+  {
+    "row": [
+      "BAD1",
+      "2026-08-10",
+      "Line A",
+      "Polymer A",
+      "Day",
+      "200",
+      "300",
+      "1000"
+    ],
+    "reason": "invalid business value"
+  },
+  {
+    "row": [
+      "BAD2",
+      "2026-08-10",
+      "Line B",
+      "Polymer A",
+      "Day",
+      "",
+      "4",
+      "1000"
+    ],
+    "reason": "invalid literal for int() with base 10: ''"
+  }
+]
